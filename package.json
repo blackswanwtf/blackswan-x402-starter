@@ -1,0 +1,35 @@
+{
+  "name": "blackswan-x402-starter",
+  "version": "1.0.0",
+  "description": "BlackSwan x402 Starter Client - Access BlackSwan smart agent analysis via x402 payments",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js"
+  },
+  "keywords": [
+    "blackswan",
+    "x402",
+    "payments",
+    "crypto",
+    "base",
+    "usdc",
+    "smart-agents",
+    "cli"
+  ],
+  "author": "BlackSwan",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
