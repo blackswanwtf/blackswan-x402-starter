@@ -1041,6 +1041,11 @@ class BlackSwanClient {
           });
         });
       }
+
+      if (typeof data.datapointsAnalysed === "number") {
+        lines.push("");
+        lines.push(`${c("dim", "Datapoints Analysed:")} ${data.datapointsAnalysed.toLocaleString()}`);
+      }
     } else if ("environment" in data && "key_factors" in data) {
       // Core/World Pulse style response - state synthesis
       const env = data.environment as string;
@@ -1091,6 +1096,11 @@ class BlackSwanClient {
           }
           if (factorLine.trim()) lines.push(factorLine);
         });
+      }
+
+      if (typeof data.datapointsAnalysed === "number") {
+        lines.push("");
+        lines.push(`${c("dim", "Datapoints Analysed:")} ${data.datapointsAnalysed.toLocaleString()}`);
       }
     } else if ("trends" in data) {
       // Horizon style response - trend detection
