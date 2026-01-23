@@ -117,12 +117,12 @@ function validatePrivateKey(key: string): { valid: boolean; error?: string } {
 const AGENTS = {
   flare: { name: "Flare", desc: "Precursor Detection", price: "$0.01" },
   core: { name: "Core", desc: "State Synthesis", price: "$0.03" },
-  crisis: { name: "Crisis", desc: "Crisis Intelligence", price: "$0.01" },
+  crisis: { name: "Crisis", desc: "Operational Precursors", price: "$0.01" },
   "world-pulse": { name: "World Pulse", desc: "World Events", price: "$0.03" },
   horizon: { name: "Horizon", desc: "Trend Detection", price: "$0.01" },
   "trade-economic": {
     name: "Trade & Economic",
-    desc: "Policy Monitor",
+    desc: "Operational Risk Intel",
     price: "$0.01",
   },
 } as const;
@@ -220,8 +220,8 @@ function drawBox(title: string, content: string[], width = 70): string {
         box.h.repeat(leftPad) +
         c("bold", titlePadded) +
         box.h.repeat(rightPad) +
-        box.tr
-    )
+        box.tr,
+    ),
   );
 
   // Content lines with padding
@@ -234,7 +234,7 @@ function drawBox(title: string, content: string[], width = 70): string {
         " " +
         line +
         " ".repeat(Math.max(0, padding - 1)) +
-        c("cyan", box.v)
+        c("cyan", box.v),
     );
   }
 
@@ -277,7 +277,7 @@ function spinner(text: string): {
       clearInterval(interval);
       const icon = success ? c("green", "\u2713") : c("red", "\u2717");
       process.stdout.write(
-        `\r${icon} ${text}${result ? ` ${c("dim", result)}` : ""}\n`
+        `\r${icon} ${text}${result ? ` ${c("dim", result)}` : ""}\n`,
       );
     },
   };
@@ -292,38 +292,38 @@ function printHeader(): void {
   console.log(
     c(
       "cyan",
-      "  \u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557      \u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2557  \u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2557    \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2557   \u2588\u2588\u2557"
-    )
+      "  \u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557      \u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2557  \u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2557    \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2557   \u2588\u2588\u2557",
+    ),
   );
   console.log(
     c(
       "cyan",
-      "  \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\u2588\u2588\u2551 \u2588\u2588\u2554\u255d\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\u2588\u2588\u2551    \u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2551"
-    )
+      "  \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\u2588\u2588\u2551 \u2588\u2588\u2554\u255d\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\u2588\u2588\u2551    \u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2551",
+    ),
   );
   console.log(
     c(
       "cyan",
-      "  \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2554\u255d \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551 \u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2554\u2588\u2588\u2557 \u2588\u2588\u2551"
-    )
+      "  \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2554\u255d \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551 \u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2554\u2588\u2588\u2557 \u2588\u2588\u2551",
+    ),
   );
   console.log(
     c(
       "cyan",
-      "  \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2588\u2588\u2557 \u255a\u2550\u2550\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551\u2588\u2588\u2588\u2557\u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551\u255a\u2588\u2588\u2557\u2588\u2588\u2551"
-    )
+      "  \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2588\u2588\u2557 \u255a\u2550\u2550\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551\u2588\u2588\u2588\u2557\u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551\u255a\u2588\u2588\u2557\u2588\u2588\u2551",
+    ),
   );
   console.log(
     c(
       "cyan",
-      "  \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551  \u2588\u2588\u2551\u255a\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551  \u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u255a\u2588\u2588\u2588\u2554\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551  \u2588\u2588\u2551\u2588\u2588\u2551 \u255a\u2588\u2588\u2588\u2588\u2551"
-    )
+      "  \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551  \u2588\u2588\u2551\u255a\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551  \u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u255a\u2588\u2588\u2588\u2554\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551  \u2588\u2588\u2551\u2588\u2588\u2551 \u255a\u2588\u2588\u2588\u2588\u2551",
+    ),
   );
   console.log(
     c(
       "cyan",
-      "  \u255a\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d\u255a\u2550\u255d  \u255a\u2550\u255d \u255a\u2550\u2550\u2550\u2550\u2550\u255d\u255a\u2550\u255d  \u255a\u2550\u255d\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u2550\u255d\u255a\u2550\u2550\u255d \u255a\u2550\u255d  \u255a\u2550\u255d\u255a\u2550\u255d  \u255a\u2550\u2550\u2550\u255d"
-    )
+      "  \u255a\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d\u255a\u2550\u255d  \u255a\u2550\u255d \u255a\u2550\u2550\u2550\u2550\u2550\u255d\u255a\u2550\u255d  \u255a\u2550\u255d\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u2550\u255d\u255a\u2550\u2550\u255d \u255a\u2550\u255d  \u255a\u2550\u255d\u255a\u2550\u255d  \u255a\u2550\u2550\u2550\u255d",
+    ),
   );
   console.log(c("dim", "                               x402 Starter Client"));
   console.log("");
@@ -340,7 +340,7 @@ function printStep(num: number, title: string, desc?: string): void {
   console.log(
     `\n${c("bgBlue", ` STEP ${num} `)} ${c("bold", title)}${
       desc ? c("dim", ` - ${desc}`) : ""
-    }`
+    }`,
   );
   console.log(c("dim", "\u2500".repeat(68)));
 }
@@ -514,7 +514,7 @@ function truncateTx(tx: string): string {
  */
 async function createPaymentPayload(
   paymentRequired: PaymentRequired,
-  wallet: Wallet
+  wallet: Wallet,
 ): Promise<unknown> {
   const requirement = paymentRequired.accepts[0];
 
@@ -550,7 +550,7 @@ async function createPaymentPayload(
   // Determine chain ID from network
   const chainId = getChainId(
     requirement.network,
-    requirement.extra?.networkCAIP2
+    requirement.extra?.networkCAIP2,
   );
 
   // EIP-712 domain for USDC contract
@@ -565,7 +565,7 @@ async function createPaymentPayload(
   const signature = await wallet.signTypedData(
     domain,
     TRANSFER_AUTH_TYPES,
-    authorization
+    authorization,
   );
 
   // Build network in CAIP-2 format
@@ -658,7 +658,7 @@ class BlackSwanClient {
     } catch (error) {
       spin.stop(
         false,
-        error instanceof Error ? error.message : "Connection failed"
+        error instanceof Error ? error.message : "Connection failed",
       );
       return null;
     }
@@ -678,9 +678,11 @@ class BlackSwanClient {
    * @param agent - Agent ID to query
    * @returns Analysis result for export, or null if failed
    */
-  async queryAgent(
-    agent: AgentId
-  ): Promise<{ response: AgentResponse; amount: string; txHash: string | null } | null> {
+  async queryAgent(agent: AgentId): Promise<{
+    response: AgentResponse;
+    amount: string;
+    txHash: string | null;
+  } | null> {
     const agentInfo = AGENTS[agent];
     const endpoint = `${this.serverUrl}/smart-agents/${agent}`;
 
@@ -689,11 +691,11 @@ class BlackSwanClient {
       drawBox(`${agentInfo.name} Agent Query`, [
         `${c("dim", "Agent:")}    ${c("bold", agentInfo.name)} ${c(
           "dim",
-          `(${agentInfo.desc})`
+          `(${agentInfo.desc})`,
         )}`,
         `${c("dim", "Price:")}    ${c("yellow", agentInfo.price)}`,
         `${c("dim", "Endpoint:")} ${c("blue", `POST /smart-agents/${agent}`)}`,
-      ])
+      ]),
     );
 
     // Step 1: Send initial request (no payment)
@@ -715,8 +717,8 @@ class BlackSwanClient {
           "red",
           `   Error: ${
             error instanceof Error ? error.message : "Unknown error"
-          }`
-        )
+          }`,
+        ),
       );
       return null;
     }
@@ -732,7 +734,7 @@ class BlackSwanClient {
       if (paymentHeader) {
         try {
           const decoded = Buffer.from(paymentHeader, "base64").toString(
-            "utf-8"
+            "utf-8",
           );
           paymentRequired = JSON.parse(decoded);
         } catch {
@@ -746,7 +748,7 @@ class BlackSwanClient {
 
       if (!requirement) {
         console.log(
-          c("red", "   Error: No payment requirements found in response")
+          c("red", "   Error: No payment requirements found in response"),
         );
         return null;
       }
@@ -760,47 +762,47 @@ class BlackSwanClient {
         (requirement.price
           ? String(
               Math.round(
-                parseFloat(requirement.price.replace("$", "")) * 1000000
-              )
+                parseFloat(requirement.price.replace("$", "")) * 1000000,
+              ),
             )
           : "0");
 
       console.log(
-        `\n   ${c("yellow", "\u26a1")} ${c("bold", "Payment Details")}`
+        `\n   ${c("yellow", "\u26a1")} ${c("bold", "Payment Details")}`,
       );
       console.log(
         `   ${c("dim", "\u251c\u2500")} Network:  ${c(
           "cyan",
-          requirement.network
-        )}`
+          requirement.network,
+        )}`,
       );
       console.log(
         `   ${c("dim", "\u251c\u2500")} Amount:   ${c(
           "green",
-          formatUSDC(amount)
-        )}`
+          formatUSDC(amount),
+        )}`,
       );
       console.log(
-        `   ${c("dim", "\u251c\u2500")} Pay To:   ${c("blue", requirement.payTo)}`
+        `   ${c("dim", "\u251c\u2500")} Pay To:   ${c("blue", requirement.payTo)}`,
       );
       console.log(
         `   ${c("dim", "\u251c\u2500")} Timeout:  ${c(
           "dim",
-          `${requirement.maxTimeoutSeconds}s`
-        )}`
+          `${requirement.maxTimeoutSeconds}s`,
+        )}`,
       );
       console.log(
         `   ${c("dim", "\u2514\u2500")} x402 Ver: ${c(
           "dim",
-          String(paymentRequired.x402Version)
-        )}`
+          String(paymentRequired.x402Version),
+        )}`,
       );
 
       // Check for wallet
       if (!this.wallet) {
         console.log(`\n   ${c("red", "\u2717")} No wallet configured`);
         console.log(
-          c("dim", "     Set WALLET_PRIVATE_KEY in .env to enable payments")
+          c("dim", "     Set WALLET_PRIVATE_KEY in .env to enable payments"),
         );
         return null;
       }
@@ -814,7 +816,7 @@ class BlackSwanClient {
       try {
         paymentPayload = await createPaymentPayload(
           paymentRequired,
-          this.wallet
+          this.wallet,
         );
         spin2.stop(true, "Signature created");
       } catch (error) {
@@ -822,23 +824,23 @@ class BlackSwanClient {
         console.log(
           c(
             "red",
-            `   Error: ${error instanceof Error ? error.message : "Unknown"}`
-          )
+            `   Error: ${error instanceof Error ? error.message : "Unknown"}`,
+          ),
         );
         return null;
       }
 
       console.log(
-        `\n   ${c("cyan", "\ud83d\udd10")} ${c("bold", "EIP-712 Signature")}`
+        `\n   ${c("cyan", "\ud83d\udd10")} ${c("bold", "EIP-712 Signature")}`,
       );
       console.log(
-        `   ${c("dim", "\u251c\u2500")} From:  ${c("blue", this.wallet.address)}`
+        `   ${c("dim", "\u251c\u2500")} From:  ${c("blue", this.wallet.address)}`,
       );
       console.log(
-        `   ${c("dim", "\u251c\u2500")} To:    ${c("blue", requirement.payTo)}`
+        `   ${c("dim", "\u251c\u2500")} To:    ${c("blue", requirement.payTo)}`,
       );
       console.log(
-        `   ${c("dim", "\u2514\u2500")} Value: ${c("green", formatUSDC(amount))}`
+        `   ${c("dim", "\u2514\u2500")} Value: ${c("green", formatUSDC(amount))}`,
       );
 
       // Step 4: Submit with payment
@@ -850,7 +852,7 @@ class BlackSwanClient {
       try {
         // Encode payment payload as base64 for PAYMENT-SIGNATURE header (x402 v2 format)
         const paymentSignature = Buffer.from(
-          JSON.stringify(paymentPayload)
+          JSON.stringify(paymentPayload),
         ).toString("base64");
 
         paidResponse = await fetch(endpoint, {
@@ -869,13 +871,20 @@ class BlackSwanClient {
       const paidData = (await paidResponse.json()) as AgentResponse;
 
       // Check for settlement info in response headers (x402 protocol)
-      const paymentReceiptHeader = paidResponse.headers.get("x-payment-response")
-        || paidResponse.headers.get("payment-response");
-      let headerReceipt: { transaction?: string; network?: string; success?: boolean } | null = null;
+      const paymentReceiptHeader =
+        paidResponse.headers.get("x-payment-response") ||
+        paidResponse.headers.get("payment-response");
+      let headerReceipt: {
+        transaction?: string;
+        network?: string;
+        success?: boolean;
+      } | null = null;
 
       if (paymentReceiptHeader) {
         try {
-          const decoded = Buffer.from(paymentReceiptHeader, "base64").toString("utf-8");
+          const decoded = Buffer.from(paymentReceiptHeader, "base64").toString(
+            "utf-8",
+          );
           headerReceipt = JSON.parse(decoded);
         } catch {
           // Header wasn't base64 JSON, try plain JSON
@@ -892,36 +901,37 @@ class BlackSwanClient {
 
         // Show payment confirmation - payment was successful if we got a 200 response
         console.log(
-          `\n   ${c("green", "\ud83d\udcb0")} ${c("bold", "Payment Processed")}`
+          `\n   ${c("green", "\ud83d\udcb0")} ${c("bold", "Payment Processed")}`,
         );
         console.log(
-          `   ${c("dim", "\u251c\u2500")} Network: ${c("cyan", "Base Mainnet")}`
+          `   ${c("dim", "\u251c\u2500")} Network: ${c("cyan", "Base Mainnet")}`,
         );
         console.log(
-          `   ${c("dim", "\u251c\u2500")} Amount:  ${c("green", formatUSDC(amount))}`
+          `   ${c("dim", "\u251c\u2500")} Amount:  ${c("green", formatUSDC(amount))}`,
         );
         console.log(
-          `   ${c("dim", "\u251c\u2500")} From:    ${c("blue", this.wallet!.address)}`
+          `   ${c("dim", "\u251c\u2500")} From:    ${c("blue", this.wallet!.address)}`,
         );
         console.log(
-          `   ${c("dim", "\u251c\u2500")} To:      ${c("blue", requirement.payTo)}`
+          `   ${c("dim", "\u251c\u2500")} To:      ${c("blue", requirement.payTo)}`,
         );
 
         // Try to get transaction hash from various sources
-        const txHash = paidData.settlement?.transaction
-          || headerReceipt?.transaction
-          || paidResponse.headers.get("x-transaction-hash");
+        const txHash =
+          paidData.settlement?.transaction ||
+          headerReceipt?.transaction ||
+          paidResponse.headers.get("x-transaction-hash");
 
         if (txHash) {
           console.log(
-            `   ${c("dim", "\u251c\u2500")} Tx Hash: ${c("cyan", txHash)}`
+            `   ${c("dim", "\u251c\u2500")} Tx Hash: ${c("cyan", txHash)}`,
           );
           const explorerUrl = `https://basescan.org/tx/${txHash}`;
           console.log(`   ${c("dim", "\u2514\u2500")} Explorer:`);
           console.log(`      ${c("blue", explorerUrl)}`);
         } else {
           console.log(
-            `   ${c("dim", "\u2514\u2500")} Status:  ${c("yellow", "Settlement pending (async)")}`
+            `   ${c("dim", "\u2514\u2500")} Status:  ${c("yellow", "Settlement pending (async)")}`,
           );
         }
 
@@ -989,7 +999,7 @@ class BlackSwanClient {
 
       lines.push(`${c("bold", "Status:")}   ${statusIcon}`);
       lines.push(
-        `${c("bold", "Severity:")} ${severityColors[severity] || severity}`
+        `${c("bold", "Severity:")} ${severityColors[severity] || severity}`,
       );
       lines.push(`${c("bold", "Time:")}     ${data.checked_at || "N/A"}`);
       lines.push("");
@@ -1010,7 +1020,12 @@ class BlackSwanClient {
 
       // Display signals if present - show full details
       const signals = data.signals as
-        | Array<{ type: string; source: string; detail: string; [key: string]: unknown }>
+        | Array<{
+            type: string;
+            source: string;
+            detail: string;
+            [key: string]: unknown;
+          }>
         | undefined;
       if (signals && signals.length > 0) {
         lines.push("");
@@ -1044,7 +1059,9 @@ class BlackSwanClient {
 
       if (typeof data.datapointsAnalysed === "number") {
         lines.push("");
-        lines.push(`${c("dim", "Datapoints Analysed:")} ${data.datapointsAnalysed.toLocaleString()}`);
+        lines.push(
+          `${c("dim", "Datapoints Analysed:")} ${data.datapointsAnalysed.toLocaleString()}`,
+        );
       }
     } else if ("environment" in data && "key_factors" in data) {
       // Core/World Pulse style response - state synthesis
@@ -1100,7 +1117,9 @@ class BlackSwanClient {
 
       if (typeof data.datapointsAnalysed === "number") {
         lines.push("");
-        lines.push(`${c("dim", "Datapoints Analysed:")} ${data.datapointsAnalysed.toLocaleString()}`);
+        lines.push(
+          `${c("dim", "Datapoints Analysed:")} ${data.datapointsAnalysed.toLocaleString()}`,
+        );
       }
     } else if ("trends" in data) {
       // Horizon style response - trend detection
@@ -1115,7 +1134,7 @@ class BlackSwanClient {
 
       lines.push(`${c("bold", "Environment:")} ${env}`);
       lines.push(
-        `${c("bold", "Window:")}      ${data.analysis_window || "7 days"}`
+        `${c("bold", "Window:")}      ${data.analysis_window || "7 days"}`,
       );
 
       if (trends && trends.length > 0) {
@@ -1126,8 +1145,8 @@ class BlackSwanClient {
             trend.direction === "up"
               ? c("green", "\u2191 UP")
               : trend.direction === "down"
-              ? c("red", "\u2193 DOWN")
-              : c("dim", "\u2192 STABLE");
+                ? c("red", "\u2193 DOWN")
+                : c("dim", "\u2192 STABLE");
           lines.push("");
           lines.push(`  ${c("cyan", `[${i + 1}]`)} ${c("bold", trend.name)}`);
           lines.push(`      ${c("dim", "Direction:")}  ${arrow}`);
@@ -1148,89 +1167,15 @@ class BlackSwanClient {
           }
           // Show any additional fields
           Object.entries(trend).forEach(([key, value]) => {
-            if (!["name", "direction", "confidence", "description"].includes(key) && value) {
+            if (
+              !["name", "direction", "confidence", "description"].includes(
+                key,
+              ) &&
+              value
+            ) {
               lines.push(`      ${c("dim", key + ":")} ${String(value)}`);
             }
           });
-        });
-      }
-    } else if ("policy_signals" in data) {
-      // Trade & Economic style response
-      const env = data.environment as string;
-      const signals = data.policy_signals as Array<{
-        type: string;
-        impact: string;
-        description?: string;
-        [key: string]: unknown;
-      }>;
-
-      lines.push(`${c("bold", "Environment:")} ${env}`);
-
-      if (signals && signals.length > 0) {
-        lines.push("");
-        lines.push(c("bold", "Policy Signals:"));
-        signals.forEach((sig, i) => {
-          lines.push("");
-          lines.push(`  ${c("cyan", `[${i + 1}]`)} ${c("bold", sig.type)}`);
-          const impactColor = sig.impact === "high" ? "red" : sig.impact === "medium" ? "yellow" : "green";
-          lines.push(`      ${c("dim", "Impact:")} ${c(impactColor, sig.impact.toUpperCase())}`);
-          // Show description if present
-          if (sig.description) {
-            const descWords = sig.description.split(" ");
-            let descLine = "      " + c("dim", "Details:") + " ";
-            for (const word of descWords) {
-              if (descLine.length + word.length > 68) {
-                lines.push(descLine);
-                descLine = "               " + word + " ";
-              } else {
-                descLine += word + " ";
-              }
-            }
-            if (descLine.trim()) lines.push(descLine);
-          }
-          // Show any additional fields
-          Object.entries(sig).forEach(([key, value]) => {
-            if (!["type", "impact", "description"].includes(key) && value) {
-              lines.push(`      ${c("dim", key + ":")} ${String(value)}`);
-            }
-          });
-        });
-      }
-
-      // Show full summary with word wrapping
-      if (data.summary) {
-        lines.push("");
-        lines.push(c("bold", "Summary:"));
-        const summaryWords = (data.summary as string).split(" ");
-        let summaryLine = "  ";
-        for (const word of summaryWords) {
-          if (summaryLine.length + word.length > 66) {
-            lines.push(summaryLine);
-            summaryLine = "  " + word + " ";
-          } else {
-            summaryLine += word + " ";
-          }
-        }
-        if (summaryLine.trim()) lines.push(summaryLine);
-      }
-
-      // Show commodity snapshot if present
-      if (data.commodity_snapshot) {
-        lines.push("");
-        lines.push(c("bold", "Commodity Snapshot:"));
-        const snapshot = data.commodity_snapshot as Record<string, unknown>;
-        Object.entries(snapshot).forEach(([key, value]) => {
-          lines.push(`  ${c("dim", key + ":")} ${String(value)}`);
-        });
-      }
-
-      // Show macro context if present
-      if (data.macro_context) {
-        lines.push("");
-        lines.push(c("bold", "Macro Context:"));
-        const macro = data.macro_context as Record<string, unknown>;
-        Object.entries(macro).forEach(([key, value]) => {
-          lines.push(`  ${c("dim", key + ":")} ${String(value)}`);
         });
       }
     } else {
@@ -1259,7 +1204,7 @@ class BlackSwanClient {
 async function saveAnalysisToJson(
   agent: AgentId,
   result: { response: AgentResponse; amount: string; txHash: string | null },
-  rl: readline.Interface
+  rl: readline.Interface,
 ): Promise<void> {
   const question = (prompt: string): Promise<string> => {
     return new Promise((resolve) => rl.question(prompt, resolve));
@@ -1272,7 +1217,7 @@ async function saveAnalysisToJson(
   console.log("");
   const filename = await question(
     c("cyan", "\u2192 ") +
-      `Enter filename (default: ${c("dim", defaultFilename)}): `
+      `Enter filename (default: ${c("dim", defaultFilename)}): `,
   );
   const finalFilename = filename.trim() || defaultFilename;
 
@@ -1282,7 +1227,8 @@ async function saveAnalysisToJson(
     : `${finalFilename}.json`;
 
   // Get transaction hash from result or response settlement
-  const txHash = result.txHash || result.response.settlement?.transaction || null;
+  const txHash =
+    result.txHash || result.response.settlement?.transaction || null;
 
   // Build export structure
   const exported: ExportedAnalysis = {
@@ -1306,7 +1252,7 @@ async function saveAnalysisToJson(
     console.log(
       `${c("red", "\u2717")} Failed to save: ${
         error instanceof Error ? error.message : "Unknown error"
-      }`
+      }`,
     );
   }
 }
@@ -1343,8 +1289,8 @@ async function runInteractive(client: BlackSwanClient): Promise<void> {
       console.log(
         `  ${c("cyan", `[${i + 1}]`)} ${info.name.padEnd(16)} ${c(
           "dim",
-          info.desc.padEnd(20)
-        )} ${c("yellow", info.price)}`
+          info.desc.padEnd(20),
+        )} ${c("yellow", info.price)}`,
       );
     });
 
@@ -1394,7 +1340,7 @@ async function runInteractive(client: BlackSwanClient): Promise<void> {
       if (result && result.response.success) {
         console.log("");
         const saveChoice = await question(
-          c("cyan", "\u2192 ") + "Save analysis to JSON? (y/n): "
+          c("cyan", "\u2192 ") + "Save analysis to JSON? (y/n): ",
         );
 
         if (
@@ -1426,26 +1372,26 @@ async function main(): Promise<void> {
   if (!RAW_WALLET_PRIVATE_KEY) {
     console.log(c("red", "\u2717") + " Missing wallet configuration!\n");
     console.log(
-      "  To use this client, you need to set your wallet private key:"
+      "  To use this client, you need to set your wallet private key:",
     );
     console.log("");
     console.log(
-      `  1. Copy ${c("cyan", ".env.example")} to ${c("cyan", ".env")}`
+      `  1. Copy ${c("cyan", ".env.example")} to ${c("cyan", ".env")}`,
     );
     console.log(
       `  2. Add your private key: ${c(
         "dim",
-        "WALLET_PRIVATE_KEY=your_key_here"
-      )}`
+        "WALLET_PRIVATE_KEY=your_key_here",
+      )}`,
     );
     console.log("");
     console.log(
-      "  Your wallet must have USDC on Base Mainnet to pay for queries."
+      "  Your wallet must have USDC on Base Mainnet to pay for queries.",
     );
     console.log(`  Get USDC on Base: ${c("blue", "https://app.uniswap.org")}`);
     console.log("");
     console.log(
-      c("dim", "  Note: Private key can be with or without 0x prefix")
+      c("dim", "  Note: Private key can be with or without 0x prefix"),
     );
     console.log("");
     process.exit(1);
@@ -1463,14 +1409,14 @@ async function main(): Promise<void> {
     console.log(
       `    ${c("green", "\u2713")} With 0x prefix:    ${c(
         "dim",
-        "0x1234567890abcdef... (66 characters total)"
-      )}`
+        "0x1234567890abcdef... (66 characters total)",
+      )}`,
     );
     console.log(
       `    ${c("green", "\u2713")} Without 0x prefix: ${c(
         "dim",
-        "1234567890abcdef... (64 characters total)"
-      )}`
+        "1234567890abcdef... (64 characters total)",
+      )}`,
     );
     console.log("");
     process.exit(1);
@@ -1489,7 +1435,7 @@ async function main(): Promise<void> {
           ? c("green", client.getWalletAddress()!)
           : c("red", "Not configured")
       }`,
-    ])
+    ]),
   );
 
   // Health check
@@ -1497,7 +1443,7 @@ async function main(): Promise<void> {
   if (!health) {
     console.log(c("red", "\nFailed to connect to BlackSwan x402 gateway."));
     console.log(
-      c("dim", "Please check your internet connection and try again.\n")
+      c("dim", "Please check your internet connection and try again.\n"),
     );
     process.exit(1);
   }

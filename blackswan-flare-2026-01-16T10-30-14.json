@@ -1,0 +1,17 @@
+{
+  "agent": "flare",
+  "agentName": "Flare",
+  "timestamp": "2026-01-16T10:30:17.284Z",
+  "settlement": {
+    "transaction": "0x61b39cc49ac69b943247d62711b8f1fa26779c88286ad7aa6800392950d53b27",
+    "network": "base",
+    "explorer": "https://basescan.org/tx/0x61b39cc49ac69b943247d62711b8f1fa26779c88286ad7aa6800392950d53b27",
+    "amount": "$0.01 USDC"
+  },
+  "analysis": {
+    "status": "clear",
+    "severity": "none",
+    "checked_at": "2026-01-16T10:29:02.566Z",
+    "assessment": "No significant risk signals detected."
+  }
+}
